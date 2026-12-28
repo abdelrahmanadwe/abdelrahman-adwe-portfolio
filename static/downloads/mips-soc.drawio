@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="mips-soc" name="MIPS32 SoC interconnect">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1240" pageHeight="605" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="MIPS32 SoC interconnect" parent="1" vertex="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#15334d;fontSize=35;fontStyle=1;align=left;">
+          <mxGeometry x="42" y="22" width="1156" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Harvard instruction path and memory-mapped system peripherals" parent="1" vertex="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48637a;fontSize=16;fontStyle=0;align=left;">
+          <mxGeometry x="43" y="66" width="1154" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="MIPS_SoC" parent="1" vertex="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fillColor=#eff7fd;strokeColor=#92bad7;strokeWidth=1.5;fontSize=17;fontStyle=1;fontColor=#266a9d;align=left;verticalAlign=top;spacingTop=9;spacingLeft=14;">
+          <mxGeometry x="42" y="107" width="1156" height="451" as="geometry" />
+        </mxCell>
+        <mxCell id="cpu" value="&lt;b&gt;MIPS32 core&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Five pipeline stages&lt;br&gt;CP0 interrupts&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#d9ebf9;strokeColor=#266a9d;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="76" y="264" width="197" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="flash" value="&lt;b&gt;Instruction flash&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Fetch-only memory&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#d9ebf9;strokeColor=#266a9d;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="416" y="152" width="200" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="fabric" value="&lt;b&gt;AHB-Lite fabric&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Address decoder&lt;br&gt;Slave response mux&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#d9ebf9;strokeColor=#266a9d;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="416" y="264" width="200" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="ram" value="&lt;b&gt;Data BRAM&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;32 KB · four byte banks&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#d9ebf9;strokeColor=#266a9d;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="725" y="151" width="196" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio" value="&lt;b&gt;CMSDK GPIO&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Bidirectional pads&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#d9ebf9;strokeColor=#266a9d;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="725" y="254" width="196" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge" value="&lt;b&gt;AHB-to-APB bridge&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Timer and UART decode&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#dcf4f0;strokeColor=#087e77;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="725" y="339" width="196" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="default" value="&lt;b&gt;Default slave&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Unmapped addresses&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#d9ebf9;strokeColor=#266a9d;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="725" y="433" width="196" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="timer" value="&lt;b&gt;APB timer&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;CMSDK timer&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#dcf4f0;strokeColor=#087e77;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="1008" y="300" width="155" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="uart" value="&lt;b&gt;APB UART&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;Serial TX / RX&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#dcf4f0;strokeColor=#087e77;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="1008" y="401" width="155" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="irq" value="&lt;b&gt;Interrupt OR&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:14px;color:#48637a'&gt;GPIO · timer · UART · external&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=16;html=1;whiteSpace=wrap;fillColor=#eee8fa;strokeColor=#6a51a1;strokeWidth=1.5;fontColor=#15334d;fontSize=18;spacing=5;">
+          <mxGeometry x="388" y="448" width="240" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="ibus" value="I-Bus" edge="1" parent="1" source="cpu" target="flash" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.25;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;strokeColor=#266a9d;fontColor=#266a9d;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="331" y="288" />
+              <mxPoint x="331" y="186" />
+            </Array>
+            <mxPoint x="34" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sbus" value="System port" edge="1" parent="1" source="cpu" target="fabric" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.65;entryX=0;entryY=0.65;exitPerimeter=1;entryPerimeter=1;strokeColor=#266a9d;fontColor=#266a9d;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ram-bus" value="" edge="1" parent="1" source="fabric" target="ram" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.19;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;strokeColor=#266a9d;fontColor=#266a9d;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="679" y="282" />
+              <mxPoint x="679" y="184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gpio-bus" value="" edge="1" parent="1" source="fabric" target="gpio" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.4;entryX=0;entryY=0.716;exitPerimeter=1;entryPerimeter=1;strokeColor=#266a9d;fontColor=#266a9d;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge-bus" value="" edge="1" parent="1" source="fabric" target="bridge" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.6;entryX=0;entryY=0.35;exitPerimeter=1;entryPerimeter=1;strokeColor=#266a9d;fontColor=#266a9d;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="678" y="322" />
+              <mxPoint x="678" y="362" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="default-bus" value="" edge="1" parent="1" source="fabric" target="default" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.81;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;strokeColor=#266a9d;fontColor=#266a9d;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="656" y="342" />
+              <mxPoint x="656" y="466" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="timer-bus" value="" edge="1" parent="1" source="bridge" target="timer" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.27;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;strokeColor=#087e77;fontColor=#087e77;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="357" />
+              <mxPoint x="965" y="333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uart-bus" value="" edge="1" parent="1" source="bridge" target="uart" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=block;startFill=1;startSize=7;exitX=1;exitY=0.73;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;strokeColor=#087e77;fontColor=#087e77;strokeWidth=2;dashed=0;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="388" />
+              <mxPoint x="965" y="435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="irq-return" value="IRQ to CP0" edge="1" parent="1" source="irq" target="cpu" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;startArrow=none;startFill=1;startSize=7;exitX=0;exitY=0.5;entryX=0.49;entryY=1;exitPerimeter=1;entryPerimeter=1;strokeColor=#6a51a1;fontColor=#6a51a1;strokeWidth=2;dashed=1;fontSize=14;labelBackgroundColor=#eff7fd;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="173" y="482" />
+            </Array>
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

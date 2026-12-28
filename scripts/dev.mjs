@@ -1,8 +1,18 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { Readable } from 'node:stream';
+import contact from '../api/contact.mjs';
+import vercelConfig from '../vercel.json' with { type: 'json' };
 import './build.mjs';
+
+try {
+  loadEnvFile(new URL('../.env.local', import.meta.url));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const types = {
@@ -13,7 +23,26 @@ const types = {
 
 createServer(async (request, response) => {
   try {
-    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const url = new URL(request.url, 'http://localhost');
+    const pathname = decodeURIComponent(url.pathname);
+    if (pathname === '/api/contact') {
+      const { method, headers } = request;
+      const options = { method, headers };
+      if (method === 'POST') {
+        options.body = Readable.toWeb(request);
+        options.duplex = 'half';
+      }
+      const result = await contact.fetch(new Request(url, options));
+      response.writeHead(result.status, Object.fromEntries(result.headers));
+      response.end(await result.text());
+      return;
+    }
+    const redirect = vercelConfig.redirects.find(({ source }) => source === pathname.replace(/\.html$/, ''));
+    if (redirect) {
+      response.writeHead(redirect.permanent ? 308 : 307, { Location: redirect.destination + url.search });
+      response.end();
+      return;
+    }
     let file = resolve(root, '.' + pathname);
     if (pathname === '/') file = resolve(root, 'index.html');
     if (!extname(file)) file += '.html';

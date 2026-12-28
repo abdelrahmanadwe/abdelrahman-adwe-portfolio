@@ -5,8 +5,14 @@ const media = (file, label, note) => ({ file, label, note });
 export const person = {
   name: 'Abdelrahman Adwe Ali',
   email: 'abdelrahmanadwe@gmail.com',
-  github: gh,
-  linkedin: 'https://www.linkedin.com/in/abdelrhman-adwe/',
+  phone: '+20 109 398 0406',
+  location: 'Cairo, Egypt',
+  socials: [
+    ['GitHub', gh],
+    ['LinkedIn', 'https://www.linkedin.com/in/abdelrahman-adwe'],
+    ['WhatsApp', 'https://wa.me/201093980406'],
+    ['Facebook', 'https://www.facebook.com/AbdelrahmanAdwe']
+  ],
   cv: '/downloads/Abdelrahman-Adwe-Ali-CV.pdf'
 };
 
@@ -18,7 +24,7 @@ export const filters = [
 export const projects = [
   {
     id: 'ucie-phy', title: 'UCIe 3.0 Digital PHY', kind: 'Graduation project · 3rd place, Egypt Semiconductor Challenge',
-    domains: ['rtl', 'dv', 'embedded'], cover: 'ucie-diagram.webp', theme: 'night',
+    domains: ['rtl', 'dv', 'embedded'], cover: 'ucie-diagram.webp',
     intro: 'A chiplet link from Sideband RTL and two-die UVM verification to live FPGA self-loopback.',
     detail: 'Our graduation team implemented the digital PHY for a UCIe 3.0 standard-package link. My work covered the Sideband subsystem, pieces of the dual-die UVM environment, and the software and data path used to bring up the digital PHY on FPGA.',
     tags: ['SystemVerilog', 'UVM', 'Zynq UltraScale+', 'Vitis'],
@@ -43,7 +49,7 @@ export const projects = [
   },
   {
     id: 'mips32-soc', title: 'MIPS32 Pipelined SoC', kind: 'Processor architecture',
-    domains: ['rtl', 'embedded'], cover: 'mips-soc.webp', theme: 'slate',
+    domains: ['rtl', 'embedded'], cover: 'mips-soc.webp',
     intro: 'A five-stage MIPS core with dynamic branch prediction, CP0 and a memory-mapped AHB-Lite/APB subsystem.',
     detail: 'I designed a MIPS32 processor and integrated it into a small SoC. Assembly programs drive the memory map, exercise the exception path and access the same classes of peripherals used in bare-metal firmware.',
     tags: ['Verilog', 'AHB-Lite', 'APB', 'MIPS assembly'],
@@ -55,15 +61,15 @@ export const projects = [
       ['Fresh simulation', 'All 11 assembly tests passed in a fresh QuestaSim run. Test 11 exercised the core, BRAM, GPIO, timer and UART loopback and produced the expected $s0 signature of 0xFFFFD08E.']
     ],
     gallery: [
-      media('mips-soc.webp', 'SoC interconnect', 'Project architecture diagram showing the CPU, buses, memory and peripheral paths.'),
-      media('mips-core.webp', 'Pipelined core', 'Project microarchitecture diagram with the datapath, forwarding, branch predictor and CP0.'),
-      media('mips-wave.webp', 'Full SoC simulation', 'GPIO and UART pins from the QuestaSim Test 11 VCD capture.')
+      media('mips-soc.webp', 'SoC interconnect', 'Draw.io block diagram of the Harvard instruction path, AHB-Lite system bus, APB peripherals and interrupt return.'),
+      media('mips-core.webp', 'Pipelined core', 'Draw.io overview of the five stages, hazard control, branch prediction and CP0 exception handling.'),
+      media('mips-wave.webp', 'Full SoC simulation', 'GPIO and settled UART pin values from QuestaSim Test 11. RX follows TX through the testbench loopback. The raw VCD records a zero-duration transition on both pins at 4,450 ns.')
     ],
-    links: [['Source on GitHub', projectLink('MIPS32_SoC')], ['Simulation waveform', '/downloads/mips-test11.vcd'], ['Questa wave layout', '/downloads/mips-wave.do']]
+    links: [['Source on GitHub', projectLink('MIPS32_SoC')], ['SoC Draw.io', '/downloads/mips-soc.drawio'], ['Pipeline Draw.io', '/downloads/mips-core.drawio'], ['Simulation waveform', '/downloads/mips-test11.vcd'], ['Questa wave layout', '/downloads/mips-wave.do']]
   },
   {
     id: 'apb-uart', title: 'Configurable APB UART', kind: 'IP design & UVM',
-    domains: ['rtl', 'dv', 'embedded'], cover: 'uart-wave.webp', theme: 'night',
+    domains: ['rtl', 'dv', 'embedded'], cover: 'uart-wave.webp',
     intro: 'A register-programmable UART with independent TX/RX, IRQs and a UVM environment that checks both directions.',
     detail: 'I built a configurable UART peripheral around an AMBA APB v2.0 register interface, then verified it through the bus, serial lines and interrupt outputs.',
     tags: ['SystemVerilog', 'APB', 'UVM 1.1d', 'SVA'],
@@ -75,14 +81,15 @@ export const projects = [
       ['Fresh simulation', 'The QuestaSim UVM loopback rerun matched TX 0xA5 and RX 0x5A with zero UVM warnings, errors or fatals. The trace shows separate TX and RX phases of the test.']
     ],
     gallery: [
-      media('uart-wave.webp', 'UVM loopback signals', 'Actual serial, TX-complete IRQ and APB selection signals exported from QuestaSim.'),
-      media('uart-architecture.webp', 'UART architecture', 'Draw.io schematic from the UART repository.')
+      media('uart-wave.webp', 'UVM loopback signals', 'Settled serial and TX-complete IRQ values from QuestaSim. The raw VCD records a zero-duration TX transition at 469.81 μs.'),
+      media('uart-architecture.webp', 'UART architecture', 'Draw.io schematic from the UART repository.'),
+      media('uart-apb-wave.webp', 'APB selection detail', 'Zoomed view of the 40 ns PSEL pulses recorded in the same run.'),
     ],
     links: [['Source on GitHub', projectLink('UART')], ['Register map', projectLink('UART', '/blob/main/docs/register_map.md')], ['Draw.io source', projectLink('UART', '/blob/main/docs/UART.drawio')], ['Simulation waveform', '/downloads/uart-loopback.vcd'], ['Questa wave layout', '/downloads/uart-wave.do']]
   },
   {
     id: 'fir-filter', title: 'Streaming FIR Filter IP', kind: 'DSP in hardware',
-    domains: ['rtl', 'dv', 'dsp'], cover: 'fir-response.webp', theme: 'night',
+    domains: ['rtl', 'dv', 'dsp'], cover: 'fir-response.webp',
     intro: 'Fixed-point DSP in SystemVerilog, from Python-designed coefficients to a pipelined AXI4-Stream datapath.',
     detail: 'I designed a parameterized fixed-point FIR core with runtime configuration and wrote a Python golden model to compare the RTL output sample by sample.',
     tags: ['SystemVerilog', 'Python', 'AXI4-Stream', 'AXI4-Lite'],
@@ -95,14 +102,15 @@ export const projects = [
     ],
     gallery: [
       media('fir-response.webp', 'Fixed-point FIR response', 'Frequency response of the default quantized coefficient set generated by the project’s Python model.'),
+      media('fir-architecture.webp', 'FIR filter architecture', 'Draw.io block diagram of the AXI4-Lite register file, pipelined FIR datapath, bypass and AXI4-Stream backpressure.'),
       media('fir-wave.webp', 'AXI4-Stream handshakes', 'Sample data and valid/ready signals from the QuestaSim RTL run.'),
       media('fir-chain.webp', 'ADC → FIR → DAC reconstruction', 'Plot regenerated by the project’s Python DSP-chain script.')
     ],
-    links: [['Source on GitHub', projectLink('FIR_Filter')], ['Design guide', projectLink('FIR_Filter', '/blob/main/docs/FIR_Filter_Design_Guide.md')], ['Design guide in Arabic', projectLink('FIR_Filter', '/blob/main/docs/FIR_Filter_Design_Guide_ar.md')], ['Simulation waveform', '/downloads/fir-stream.vcd'], ['Questa wave layout', '/downloads/fir-wave.do']]
+    links: [['Source on GitHub', projectLink('FIR_Filter')], ['FIR Draw.io', '/downloads/fir-architecture.drawio'], ['Design guide', projectLink('FIR_Filter', '/blob/main/docs/FIR_Filter_Design_Guide.md')], ['Design guide in Arabic', projectLink('FIR_Filter', '/blob/main/docs/FIR_Filter_Design_Guide_ar.md')], ['Simulation waveform', '/downloads/fir-stream.vcd'], ['Questa wave layout', '/downloads/fir-wave.do']]
   },
   {
     id: 'avr-embedded', title: 'ATmega32 Drivers & Applications', kind: 'Bare-metal firmware',
-    domains: ['embedded'], cover: 'avr-diagram.webp', theme: 'peach',
+    domains: ['embedded'], cover: 'avr-diagram.webp',
     intro: 'An AVR driver library and small applications in C, from timer and ADC experiments to a keypad/LCD calculator.',
     detail: 'Before moving into digital design, I built AVR firmware by working directly with peripheral registers and layering reusable drivers under applications.',
     tags: ['Embedded C', 'AVR', 'MCAL / HAL', 'Proteus'],
@@ -118,7 +126,7 @@ export const projects = [
   },
   {
     id: 'ofdm-link', title: 'End-to-End OFDM Link', kind: 'Wireless systems modeling',
-    domains: ['dsp'], cover: 'ofdm-constellations.webp', theme: 'ice',
+    domains: ['dsp'], cover: 'ofdm-constellations.webp',
     intro: 'A Python study of OFDM from QAM and channel estimation through BER, RF propagation and link budget.',
     detail: 'This software simulation connects baseband processing and system-level wireless performance in one documented model.',
     tags: ['Python', 'NumPy', 'OFDM', 'RF link budget'],
@@ -138,7 +146,7 @@ export const projects = [
   },
   {
     id: 'spi-ram', title: 'SPI Slave + Single-Port RAM', kind: 'Hierarchical verification',
-    domains: ['rtl', 'dv'], cover: 'spi-diagram.webp', theme: 'slate',
+    domains: ['rtl', 'dv'], cover: 'spi-diagram.webp',
     intro: 'A Verilog SPI slave and RAM verified with reusable block-level UVM environments.',
     detail: 'I built block-level SPI and RAM environments, then reused their passive monitors in a wrapper testbench to check complete host-to-memory transactions.',
     tags: ['Verilog', 'SPI', 'UVM', 'SVA'],
@@ -152,7 +160,7 @@ export const projects = [
   },
   {
     id: 'fifo-alsu', title: 'Synchronous FIFO & ALSU', kind: 'RTL verification exercises',
-    domains: ['rtl', 'dv'], cover: 'fifo-diagram.webp', theme: 'ice',
+    domains: ['rtl', 'dv'], cover: 'fifo-diagram.webp',
     intro: 'Parameterized RTL blocks exercised with scoreboards, assertions and functional coverage.',
     detail: 'Design and verification exercises from my digital IC training, including a synchronous FIFO and an arithmetic, logic and shift unit.',
     tags: ['SystemVerilog', 'UVM', 'Vivado', 'SVA'],
@@ -170,28 +178,80 @@ export const profiles = [
   {
     id: 'rtl', name: 'Digital Design & DV', icon: 'chip',
     summary: 'Electronics and Communication Engineering graduate focused on RTL design and design verification. Designed a pipelined MIPS32 SoC and a configurable APB UART. Contributed Sideband RTL, dual-die UVM and FPGA bring-up to a team UCIe 3.0 digital PHY project.',
-    skills: ['SystemVerilog', 'Verilog', 'UVM', 'SVA', 'RAL', 'Constrained random', 'Functional & code coverage', 'AHB-Lite / APB', 'AXI4 / AXI4-Stream', 'QuestaSim / Questa Lint', 'Vivado', 'Vitis', 'CDC / RDC', 'STA & synthesis fundamentals'],
+    skills: [
+      ['SystemVerilog', 'Implemented Sideband control and register-access logic for the digital PHY.', 'ucie-phy'],
+      ['Verilog', 'Built a five-stage processor with hazard handling, branch prediction and CP0.', 'mips32-soc'],
+      ['UVM', 'Built agents, virtual sequences and an end-to-end scoreboard for a dual-die testbench.', 'ucie-phy'],
+      ['SVA', 'Used assertions alongside UVM to check the APB UART.', 'apb-uart'],
+      ['RAL', 'Developed a UVM register model, adapter and predictor for the digital PHY.', 'ucie-phy'],
+      ['Constrained random', 'Exercised SPI transactions and RAM transfers with constrained-random stimulus.', 'spi-ram'],
+      ['Functional & code coverage', 'Added functional coverage for link-training transitions. Studied code coverage in digital IC training.', 'ucie-phy'],
+      ['AHB-Lite / APB', 'Integrated an AHB-Lite interconnect with an APB bridge for timer and UART peripherals.', 'mips32-soc'],
+      ['AXI4 / AXI4-Stream', 'Used AXI4-Stream for FIR samples and AXI4-Lite for runtime configuration.', 'fir-filter'],
+      ['QuestaSim / Questa Lint', 'Ran UVM and RTL regressions in QuestaSim and covered linting in digital IC training.', 'apb-uart'],
+      ['Vivado', 'Helped integrate the digital PHY into a Zynq FPGA block design.', 'ucie-phy'],
+      ['Vitis', 'Contributed bare-metal C for link-state control and DMA transfers on Zynq.', 'ucie-phy'],
+      ['CDC / RDC', 'Studied clock- and reset-domain crossings in digital IC training. Explored synchronizers in an asynchronous FIFO.', 'fifo-alsu'],
+      ['STA & synthesis fundamentals', 'Studied synthesis, netlists and static timing analysis in digital IC training.']
+    ],
     bullets: ['Designed a five-stage MIPS32 SoC with forwarding, hazard control, branch prediction, CP0, AHB-Lite and an APB bridge.', 'Built a configurable APB UART and verified serial TX/RX, register behavior and interrupts using UVM and assertions.', 'Implemented UCIe Sideband logic and contributed to dual-die UVM verification and FPGA self-loopback.'],
     projects: ['ucie-phy', 'mips32-soc', 'apb-uart']
   },
   {
     id: 'embedded', name: 'Embedded & Firmware', icon: 'terminal',
     summary: 'Embedded C background with register-level AVR development, Cortex-M study and Arm-based FPGA bring-up. Built layered ATmega32 drivers and applications and contributed bare-metal Cortex-A53 control software for a Zynq-based UCIe digital PHY prototype.',
-    skills: ['Embedded C', 'C++', 'AVR / ATmega32', 'Arm Cortex-M / Cortex-A53', 'GPIO / ADC / PWM', 'SPI / UART / I²C', 'Interrupts & timers', 'Memory-mapped I/O', 'DMA', 'Proteus', 'Vitis', 'STM32CubeIDE'],
+    skills: [
+      ['Embedded C', 'Wrote register-level drivers and layered MCAL and HAL modules in C.', 'avr-embedded'],
+      ['C++', 'Part of my programming background alongside embedded C.'],
+      ['AVR / ATmega32', 'Built a reusable AVR driver library and applications for the ATmega32.', 'avr-embedded'],
+      ['Arm Cortex-M / Cortex-A53', 'Studied Cortex-M and worked on bare-metal Cortex-A53 software for Zynq.', 'ucie-phy'],
+      ['GPIO / ADC / PWM', 'Worked with digital I/O, ADC measurements and timer-driven output in AVR firmware.', 'avr-embedded'],
+      ['SPI / UART / I²C', 'Implemented AVR drivers for SPI, USART and TWI, the AVR interface for I²C.', 'avr-embedded'],
+      ['Interrupts & timers', 'Built AVR timer applications and used external interrupts to drive LED behavior.', 'avr-embedded'],
+      ['Memory-mapped I/O', 'Exercised the custom SoC memory map with assembly programs that accessed GPIO, timer and UART.', 'mips32-soc'],
+      ['DMA', 'Used AXI DMA from bare-metal C to exercise flit transfers on the FPGA prototype.', 'ucie-phy'],
+      ['Proteus', 'Used Proteus designs to exercise several ATmega32 applications.', 'avr-embedded'],
+      ['Vitis', 'Worked on the Vitis application for Zynq-based PHY control and self-loopback.', 'ucie-phy'],
+      ['STM32CubeIDE', 'Used STM32CubeIDE while studying STM32 and Cortex-M development.']
+    ],
     bullets: ['Developed modular MCAL and HAL drivers for the ATmega32, then used them in keypad, display, ADC and timer applications.', 'Used bare-metal C and AXI DMA in a Zynq-based UCIe digital PHY prototype to control link state and exercise flit transfers.', 'Connected firmware concepts to a custom SoC through GPIO, timer, UART, memory maps and CPU interrupts.'],
     projects: ['avr-embedded', 'ucie-phy', 'mips32-soc']
   },
   {
     id: 'dsp', name: 'DSP & Telecom', icon: 'wave',
     summary: 'Signals, systems and wireless communications background with hands-on Python DSP modeling and SystemVerilog implementation. Built a configurable fixed-point FIR IP and an end-to-end OFDM simulation covering modulation, channels, equalization, BER and RF link budget.',
-    skills: ['Signals & systems', 'FIR design', 'Fixed-point arithmetic', 'FFT / IFFT', 'Python / NumPy', 'OFDM / QAM', 'AWGN & Rayleigh', 'ZF / MMSE', 'BER analysis', 'FSPL / COST-231 Hata', 'Antennas & propagation'],
+    skills: [
+      ['Signals & systems', 'Modeled sampling, quantization, filtering and reconstruction in an ADC–FIR–DAC chain.', 'fir-filter'],
+      ['FIR design', 'Built a configurable pipelined FIR with runtime coefficients and a Python golden model.', 'fir-filter'],
+      ['Fixed-point arithmetic', 'Implemented signed rounding and saturation and checked results sample by sample.', 'fir-filter'],
+      ['FFT / IFFT', 'Used IFFT and FFT framing with a cyclic prefix in an end-to-end OFDM link.', 'ofdm-link'],
+      ['Python / NumPy', 'Modeled an OFDM link in Python and used NumPy for baseband processing.', 'ofdm-link'],
+      ['OFDM / QAM', 'Modeled subcarrier allocation and compared BPSK, QPSK and QAM mappings.', 'ofdm-link'],
+      ['AWGN & Rayleigh', 'Compared additive noise with multipath Rayleigh fading in simulation.', 'ofdm-link'],
+      ['ZF / MMSE', 'Compared zero-forcing and MMSE equalization in the OFDM receiver.', 'ofdm-link'],
+      ['BER analysis', 'Plotted bit error rates against SNR and distance and compared simulated and theoretical curves.', 'ofdm-link'],
+      ['FSPL / COST-231 Hata', 'Compared free-space and COST-231 Hata path loss in the RF link budget.', 'ofdm-link'],
+      ['Antennas & propagation', 'Modeled how antenna and propagation effects change received power with distance.', 'ofdm-link']
+    ],
     bullets: ['Designed a pipelined FIR with AXI4-Stream data, AXI4-Lite configuration and a Python golden model for RTL verification.', 'Modeled an ADC–FIR–DAC chain and demonstrated 5 kHz tone recovery with a reconstructed SNR of 39.22 dB in Python.', 'Built an OFDM simulation spanning QAM, pilot-based channel estimation, equalization, BER and RF link budget analysis.'],
     projects: ['fir-filter', 'ofdm-link']
   },
   {
     id: 'systems', name: 'Linux & Networking', icon: 'network',
     summary: 'Linux and networking foundations that support my engineering workflow. Studied Red Hat System Administration I and CCNA 200-301 material, and use Linux, Git and shell tools to work with hardware simulations and development projects.',
-    skills: ['Linux CLI', 'Files & permissions', 'Users & groups', 'Packages & services', 'Bash', 'Git', 'Make', 'Tcl', 'TCP/IP', 'IPv4 subnetting', 'Routing & switching basics'],
+    skills: [
+      ['Linux CLI', 'Used Linux command-line tools for simulation and development workflows.'],
+      ['Files & permissions', 'Studied file ownership, permissions and directory management in Red Hat System Administration I.'],
+      ['Users & groups', 'Studied local user and group administration in Red Hat System Administration I.'],
+      ['Packages & services', 'Covered package and service management in Linux administration training.'],
+      ['Bash', 'Used shell commands and scripts around hardware compilation and batch simulation.'],
+      ['Git', 'Used Git to track changes across RTL, firmware and verification projects.'],
+      ['Make', 'Used Make for compilation and simulation workflows.'],
+      ['Tcl', 'Used Tcl in hardware tool and batch simulation workflows.'],
+      ['TCP/IP', 'Studied network fundamentals and TCP/IP through CCNA 200-301 material.'],
+      ['IPv4 subnetting', 'Studied IPv4 addressing and subnetting through CCNA 200-301 material.'],
+      ['Routing & switching basics', 'Studied switching and routing concepts through CCNA 200-301 material.']
+    ],
     bullets: ['Studied Linux administration fundamentals through Mahara-Tech’s Red Hat System Administration I course.', 'Studied networking fundamentals, addressing, and switching and routing concepts through CCNA 200-301 material.', 'Use Bash, Tcl, Make and Git in hardware verification workflows, including compilation and batch simulation.'],
     projects: []
   }

@@ -65,12 +65,14 @@ def render_wave(filename, title, subtitle, signals, window, unit, filename_out):
     for index, (signal, color, analog) in enumerate(signals):
         axes = figure.add_axes([0.218, upper - (index + 1) * height, 0.68, height * 0.91])
         axes.set_facecolor(DARK)
-        samples = [(t / unit[0], v) for t, v in data[signal] if set(v) <= {"0", "1"}]
-        previous = next((v for t, v in reversed(samples) if t <= left), "0")
+        # The last value at each timestamp is the settled value after delta cycles.
+        samples = [(t / unit[0], v) for t, v in dict(data[signal]).items()]
+        previous = next((v for t, v in reversed(samples) if t <= left), "x")
         visible = [(left, previous)] + [(t, v) for t, v in samples if left < t <= right]
         visible.append((right, visible[-1][1]))
         x, values = zip(*visible)
-        y = [as_signed(value) if analog else int(value) for value in values]
+        convert = as_signed if analog else int
+        y = [convert(value) if set(value) <= {"0", "1"} else np.nan for value in values]
         axes.step(x, y, where="post", linewidth=1.7, color=color)
         if not analog:
             axes.set_ylim(-0.42, 1.42)
@@ -224,8 +226,10 @@ def main():
                 (530, 760), (1, "ps"), "ucie-sideband-wave.webp")
     render_wave("uart-loopback.vcd", "APB UART loopback", "QUESTASIM  /  UVM SERIAL TX + RX",
                 [("tx_serial", LAVENDER, False), ("rx_serial", TEAL, False),
-                 ("irq_tx_done", "#ffcc98", False), ("PSEL", "#9dbaff", False)],
+                 ("irq_tx_done", "#ffcc98", False)],
                 (0, 1210), (1e6, "µs"), "uart-wave.webp")
+    render_wave("uart-loopback.vcd", "APB select pulses", "QUESTASIM  /  PSEL DETAIL",
+                [("PSEL", "#9dbaff", False)], (80, 400), (1e3, "ns"), "uart-apb-wave.webp")
     render_wave("mips-test11.vcd", "MIPS32 SoC integration", "QUESTASIM  /  TEST 11 GPIO + UART LOOPBACK",
                 [("PAD[3]", "#ffcc98", False), ("uart_tx", LAVENDER, False), ("uart_rx", TEAL, False)],
                 (0, 7080), (1e3, "ns"), "mips-wave.webp")
