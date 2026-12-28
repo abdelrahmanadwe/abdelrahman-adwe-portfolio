@@ -1,0 +1,29 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="28 90 1264 486" fill="none">
+  <rect class="box neutral" x="42" y="104" width="1236" height="458" rx="8"/><text class="scope" x="60" y="132">fir_filter_top</text>
+  <rect class="box inner" x="212" y="269" width="759" height="232" rx="8"/><text class="scope" x="230" y="297">fir_core_pipelined</text>
+  <path class="line-fw" d="M195 190L463 190"/><path class="fill-fw" d="M463 190L452 195L452 185ZM195 190L206 185L206 195Z"/>
+  <path class="line-fw" d="M535.8 233L535.8 269" stroke-dasharray="6 5"/><path class="fill-fw" d="M535.8 269L530.8 258L540.8 258Z"/>
+  <path class="line-fw" d="M667.4 269L667.4 233" stroke-dasharray="6 5"/><path class="fill-fw" d="M667.4 233L672.4 244L662.4 244Z"/>
+  <path class="line-rtl" d="M183 366.5L230 366.5"/><path class="fill-rtl" d="M230 366.5L219 371.5L219 361.5Z"/>
+  <path class="line-rtl" d="M375 366.5L413 366.5"/><path class="fill-rtl" d="M413 366.5L402 371.5L402 361.5Z"/>
+  <path class="line-rtl" d="M560 366.5L598 366.5"/><path class="fill-rtl" d="M598 366.5L587 371.5L587 361.5Z"/>
+  <path class="line-rtl" d="M740 366.5L778 366.5"/><path class="fill-rtl" d="M778 366.5L767 371.5L767 361.5Z"/>
+  <path class="line-rtl" d="M948 366.5L1000 366.5"/><path class="fill-rtl" d="M1000 366.5L989 371.5L989 361.5Z"/>
+  <path class="line-rtl" d="M1110 366.5L1150 366.5"/><path class="fill-rtl" d="M1150 366.5L1139 371.5L1139 361.5Z"/>
+  <path class="line-dim" d="M139.7 405L139.7 459L416 459" stroke-dasharray="6 5"/><path class="fill-dim" d="M416 459L405 464L405 454Z"/>
+  <path class="line-dim" d="M663 459.5L863 459.5L863 405" stroke-dasharray="6 5"/><path class="fill-dim" d="M863 405L868 416L858 416Z"/>
+  <path class="line-fw" d="M1055 405L1055 530L599 530L599 501" stroke-dasharray="6 5"/><path class="fill-fw" d="M599 501L604 512L594 512Z"/>
+  <rect class="box plain" x="67" y="161" width="128" height="58" rx="6"/><text class="name" x="131" y="185.5" text-anchor="middle">AXI4-Lite</text><text x="131" y="206.5" text-anchor="middle">Host control</text>
+  <rect class="box fw" x="463" y="143" width="291" height="90" rx="6"/><text class="name" x="608.5" y="174" text-anchor="middle">AXI4-Lite register file</text><text x="608.5" y="195" text-anchor="middle">Tap count · coefficients · scale</text><text x="608.5" y="214" text-anchor="middle">Enable · bypass · soft reset</text>
+  <rect class="box plain" x="66" y="328" width="117" height="77" rx="6"/><text class="name" x="124.5" y="362" text-anchor="middle">Stream in</text><text x="124.5" y="383" text-anchor="middle">AXI4-Stream</text>
+  <rect class="box rtl" x="230" y="328" width="145" height="77" rx="6"/><text class="name" x="302.5" y="352.5" text-anchor="middle">Tap delay line</text><text x="302.5" y="373.5" text-anchor="middle">Current sample</text><text x="302.5" y="392.5" text-anchor="middle">and sample history</text>
+  <rect class="box rtl" x="413" y="328" width="147" height="77" rx="6"/><text class="name" x="486.5" y="352.5" text-anchor="middle">Parallel multiply</text><text x="486.5" y="373.5" text-anchor="middle">Sample × coefficient</text><text x="486.5" y="392.5" text-anchor="middle">Mask inactive taps</text>
+  <rect class="box rtl" x="598" y="328" width="142" height="77" rx="6"/><text class="name" x="669" y="352.5" text-anchor="middle">Adder tree</text><text x="669" y="373.5" text-anchor="middle">4 registered levels</text><text x="669" y="392.5" text-anchor="middle">for 16 taps</text>
+  <rect class="box rtl" x="778" y="328" width="170" height="77" rx="6"/><text class="name" x="863" y="352.5" text-anchor="middle">Output stage</text><text x="863" y="373.5" text-anchor="middle">Round and scale</text><text x="863" y="392.5" text-anchor="middle">Saturate or select bypass</text>
+  <rect class="box rtl" x="1000" y="328" width="110" height="77" rx="6"/><text class="name" x="1055" y="362" text-anchor="middle">Skid buffer</text><text x="1055" y="383" text-anchor="middle">Two entries</text>
+  <rect class="box plain" x="1150" y="328" width="109" height="77" rx="6"/><text class="name" x="1204.5" y="362" text-anchor="middle">Stream out</text><text x="1204.5" y="383" text-anchor="middle">AXI4-Stream</text>
+  <rect class="box ink" x="416" y="434" width="247" height="51" rx="6"/><text class="name" x="539.5" y="455" text-anchor="middle">Matched-latency bypass</text><text x="539.5" y="476" text-anchor="middle">Raw sample delay</text>
+  <text class="small" x="492.8" y="256" text-anchor="middle">Control</text>
+  <text class="small" x="741.4" y="256" text-anchor="middle">Active / overflow</text>
+  <text class="small" x="875" y="522" text-anchor="middle">Ready / pipeline stall</text>
+</svg>

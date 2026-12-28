@@ -1,0 +1,52 @@
+/* Waveform lanes: paths stretch with the page, labels stay at reading size. */
+.waves {
+  --wave-name: 5.2rem;
+  position: relative;
+  display: grid;
+  gap: .3rem;
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: var(--wave-name) 1fr;
+  align-items: center;
+  color: var(--tone, var(--text));
+}
+
+.wave-name { color: var(--muted); font: 400 .8rem/1 var(--mono); }
+.wave-lane { position: relative; height: 2rem; }
+.wave-lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.wave-lane path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.wave-label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink);
+  font: 400 .8rem/1 var(--mono);
+  white-space: nowrap;
+}
+
+/* Bits that travel along traces and buses */
+.bit {
+  fill: var(--tone-soft, var(--rtl-soft));
+  animation: var(--route) var(--t) linear var(--at) infinite backwards;
+  animation-play-state: var(--play, running);
+}
+
+.net { stroke: var(--tone-line); stroke-width: 2; }
+.via { fill: var(--bg); stroke: var(--tone-line); stroke-width: 2.5; }
+.pad { fill: var(--tone); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bit { display: none; }
+}

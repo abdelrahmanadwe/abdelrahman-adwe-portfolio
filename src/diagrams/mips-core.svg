@@ -1,0 +1,28 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="28 92 1184 464" fill="none">
+  <rect class="box neutral" x="42" y="106" width="1156" height="436" rx="8"/><text class="scope" x="60" y="134">Pipelined MIPS32 core</text>
+  <path class="line-rtl" d="M257 319.5L299 319.5"/><path class="fill-rtl" d="M299 319.5L288 324.5L288 314.5Z"/>
+  <path class="line-rtl" d="M484 319.5L527 319.5"/><path class="fill-rtl" d="M527 319.5L516 324.5L516 314.5Z"/>
+  <path class="line-rtl" d="M712 319.5L755 319.5"/><path class="fill-rtl" d="M755 319.5L744 324.5L744 314.5Z"/>
+  <path class="line-rtl" d="M940 319.5L982 319.5"/><path class="fill-rtl" d="M982 319.5L971 324.5L971 314.5Z"/>
+  <path class="line-fw" d="M166.8 221L166.8 274" stroke-dasharray="6 5"/><path class="fill-fw" d="M166.8 274L161.8 263L171.8 263Z"/>
+  <path class="line-fw" d="M345.2 274L345.2 221" stroke-dasharray="6 5"/><path class="fill-fw" d="M345.2 221L350.2 232L340.2 232Z"/>
+  <path class="line-fw" d="M503 203.8L410 203.8L410 274" stroke-dasharray="6 5"/><path class="fill-fw" d="M410 274L405 263L415 263Z"/>
+  <path class="line-fw" d="M620.5 221L620.5 274" stroke-dasharray="6 5"/><path class="fill-fw" d="M620.5 274L615.5 263L625.5 263Z"/>
+  <path class="line-dim" d="M638 365L638 425" stroke-dasharray="6 5"/><path class="fill-dim" d="M638 425L633 414L643 414Z"/>
+  <path class="line-dim" d="M569 452.5L155 452.5L155 365" stroke-dasharray="6 5"/><path class="fill-dim" d="M155 365L160 376L150 376Z"/>
+  <path class="line-rtl" d="M1074.5 365L1074.5 516L392 516L392 365"/><path class="fill-rtl" d="M392 365L397 376L387 376Z"/>
+  <rect class="box rtl" x="72" y="274" width="185" height="91" rx="6"/><text class="name" x="164.5" y="305.5" text-anchor="middle">IF · Fetch</text><text x="164.5" y="326.5" text-anchor="middle">PC / next-PC mux</text><text x="164.5" y="345.5" text-anchor="middle">AHB-Lite instruction port</text>
+  <rect class="box rtl" x="299" y="274" width="185" height="91" rx="6"/><text class="name" x="391.5" y="305.5" text-anchor="middle">ID · Decode</text><text x="391.5" y="326.5" text-anchor="middle">Control · register file</text><text x="391.5" y="345.5" text-anchor="middle">Branch comparison</text>
+  <rect class="box rtl" x="527" y="274" width="185" height="91" rx="6"/><text class="name" x="619.5" y="305.5" text-anchor="middle">EX · Execute</text><text x="619.5" y="326.5" text-anchor="middle">Forward muxes · ALU</text><text x="619.5" y="345.5" text-anchor="middle">HI/LO · CP0 access</text>
+  <rect class="box rtl" x="755" y="274" width="185" height="91" rx="6"/><text class="name" x="847.5" y="305.5" text-anchor="middle">MEM · Access</text><text x="847.5" y="326.5" text-anchor="middle">Load/store interface</text><text x="847.5" y="345.5" text-anchor="middle">SoC system bus</text>
+  <rect class="box rtl" x="982" y="274" width="185" height="91" rx="6"/><text class="name" x="1074.5" y="305.5" text-anchor="middle">WB · Write back</text><text x="1074.5" y="326.5" text-anchor="middle">ALU / memory result</text><text x="1074.5" y="345.5" text-anchor="middle">Register write data</text>
+  <rect class="box fw" x="124" y="152" width="238" height="69" rx="6"/><text class="name" x="243" y="172.5" text-anchor="middle">Branch predictor</text><text x="243" y="193.5" text-anchor="middle">1,024-entry BTB</text><text x="243" y="212.5" text-anchor="middle">Two-bit counters</text>
+  <rect class="box fw" x="503" y="152" width="235" height="69" rx="6"/><text class="name" x="620.5" y="172.5" text-anchor="middle">Hazard unit</text><text x="620.5" y="193.5" text-anchor="middle">RAW forwarding</text><text x="620.5" y="212.5" text-anchor="middle">Load-use stalls and flushes</text>
+  <rect class="box ink" x="569" y="425" width="249" height="67" rx="6"/><text class="name" x="693.5" y="454" text-anchor="middle">CP0 and exceptions</text><text x="693.5" y="475" text-anchor="middle">Interrupts · EPC · vector / ERET</text>
+  <text class="tiny" x="278.5" y="307" text-anchor="middle">IF/ID</text>
+  <text class="tiny" x="505.5" y="307" text-anchor="middle">ID/EX</text>
+  <text class="tiny" x="733.5" y="307" text-anchor="middle">EX/MEM</text>
+  <text class="tiny" x="961.5" y="307" text-anchor="middle">MEM/WB</text>
+  <text class="small" x="274.3" y="445.5" text-anchor="middle">Exception / ERET redirect</text>
+  <text class="small" x="733.2" y="508" text-anchor="middle">Register writeback</text>
+</svg>

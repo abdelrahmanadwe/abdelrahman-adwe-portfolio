@@ -1,0 +1,56 @@
+/* Block diagrams */
+.diagram { width: 100%; height: auto; background: var(--bg-raised); }
+.diagram text { fill: var(--muted); font: 400 13.5px var(--body); }
+.diagram .name { fill: var(--ink); font: 600 16.5px var(--display); }
+.diagram .scope { fill: var(--text); font: 400 15px var(--mono); }
+.diagram .small { font: 400 12.5px var(--mono); }
+.diagram .tiny { font: 400 10.5px var(--mono); }
+.diagram .inner { fill: var(--bg-raised); }
+.diagram .plain { fill: var(--bg); }
+.lightbox .diagram { background: none; }
+.fill-dim { fill: var(--line-strong); }
+.diagram .line-dim { stroke: var(--muted); }
+.diagram .fill-dim { fill: var(--muted); }
+
+/* Captured signals */
+.capture { padding: clamp(1.1rem, 2vw, 2rem) clamp(1.1rem, 2.4vw, 2.4rem) clamp(1rem, 1.6vw, 1.6rem); background: var(--bg-raised); }
+.capture .waves { --wave-name: 9rem; gap: .85rem; }
+.capture .wave-name { color: var(--text); font-size: .86rem; }
+.capture .wave-lane { height: 2.4rem; }
+.capture .is-analog .wave-lane { height: 5rem; }
+.capture .wave-axis { margin-top: .2rem; }
+.capture .wave-axis .wave-name { color: var(--muted); }
+.capture .wave-axis .wave-lane { height: 1.9rem; border-top: 1px solid var(--line-strong); }
+
+.wave-axis .wave-lane span, .plot-x {
+  position: absolute;
+  top: 0;
+  padding-top: .55rem;
+  color: var(--muted);
+  font: 400 .8rem/1 var(--mono);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.wave-axis .wave-lane span::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: .35rem; background: var(--line-strong); }
+
+.plot { color: var(--rtl); }
+.plot-area { position: relative; height: clamp(14rem, 21vw, 21rem); margin: .4rem 1rem 1.9rem 2.4rem; border-bottom: 1px solid var(--line-strong); }
+.plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot-line { stroke: currentColor; stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+.plot-fill { fill: rgb(255 159 107 / .1); }
+.plot-y { position: absolute; right: 0; left: 0; height: 1px; background: var(--line); }
+.plot-y b { position: absolute; right: 100%; margin-right: .6rem; color: var(--muted); font: 400 .8rem/1 var(--mono); transform: translateY(-50%); }
+.plot-x { top: 100%; }
+.plot-mark { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--fw); }
+.plot-mark b { position: absolute; top: .3rem; left: .6rem; color: var(--fw); font: 400 .84rem/1.3 var(--mono); white-space: nowrap; }
+.plot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+
+@media (max-width: 700px) {
+  /* The name sits above its trace, so the trace keeps the whole width. */
+  .capture .waves { gap: .8rem; }
+  .capture .wave-row { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .capture .wave-lane { height: 1.9rem; }
+  .capture .is-analog .wave-lane { height: 3.6rem; }
+  .capture .wave-axis { display: flex; flex-direction: column-reverse; align-items: stretch; }
+}
