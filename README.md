@@ -14,6 +14,20 @@ Open http://127.0.0.1:4173. Restart the command after editing to rebuild the sta
 
 Edit `src/content.mjs` for projects, technical profiles, courses and contact links. `src/views.mjs` renders the pages. Images and downloadable files live in `static/`.
 
+## Deployment
+
+The production site is [abdelrahman-adwe-portfolio.vercel.app](https://abdelrahman-adwe-portfolio.vercel.app). It is connected to the [GitHub repository](https://github.com/abdelrahmanadwe/abdelrahman-adwe-portfolio) through Vercel's Git integration.
+
+A push to `main` builds the site and updates the production URL. Pushes to other branches create preview deployments. The project uses `vercel.json` for its build command and output directory.
+
+To deploy from this linked directory using the local Vercel CLI:
+
+```sh
+vercel deploy --prod
+```
+
+The CLI stores its sign-in locally. Keep `.env.local` and `.vercel/` outside Git.
+
 ## Evidence and assets
 
 - The UCIe hardware and Vivado captures come from the team graduation deck. The Sideband register-access diagram comes from the team repository. The hero illustration is an ImageGen concept render.
