@@ -2,7 +2,8 @@ const gh = 'https://github.com/abdelrahmanadwe';
 const projectLink = (repo, path = '') => gh + '/' + repo + path;
 const media = (file, label, note) => ({ file, label, note });
 
-export const site = 'https://abdelrahman-adwe-portfolio.vercel.app';
+// The address in canonical links, the sitemap and the share image. Set SITE_URL in Vercel to change it.
+export const site = (process.env.SITE_URL?.trim() || 'https://abdelrahman-adwe-portfolio.vercel.app').replace(/\/+$/, '');
 
 export const person = {
   name: 'Abdelrahman Adwe Ali',

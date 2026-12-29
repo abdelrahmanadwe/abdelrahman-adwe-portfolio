@@ -38,13 +38,15 @@ Set these variables for the intended environments in Vercel. For local developme
 | `RESEND_FROM_EMAIL` | Sender on your [verified Resend domain](https://resend.com/docs/dashboard/domains/introduction), such as `Portfolio <contact@example.com>`. Defaults to `Portfolio <onboarding@resend.dev>`, which can send only to the Resend account’s own email address. |
 | `CONTACT_TO_EMAIL` | Destination inbox. Defaults to the portfolio email in `src/content.mjs`. |
 
-Redeploy after updating the Vercel variables, then submit a test message and check the destination inbox.
+Redeploy after updating the Vercel variables, then submit a test message and check the destination inbox. If the page says sending is unavailable, the function's log in Vercel gives the reason.
 
 ## Deployment
 
 The production site is [abdelrahman-adwe-portfolio.vercel.app](https://abdelrahman-adwe-portfolio.vercel.app). It is connected to the [GitHub repository](https://github.com/abdelrahmanadwe/abdelrahman-adwe-portfolio) through Vercel's Git integration.
 
 A push to `main` builds the site and updates the production URL. Pushes to other branches create preview deployments. The project uses `vercel.json` for its build command and output directory.
+
+The canonical links, sitemap and share image use the address in `src/content.mjs`. To use another one, add the domain to the Vercel project, check that it opens the site, set `SITE_URL` to it (for example `https://abdelrahmanadwe.vercel.app`) and redeploy.
 
 To deploy from this linked directory using the local Vercel CLI:
 

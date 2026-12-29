@@ -68,7 +68,10 @@ async function contact(request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) return json({ error: sendError }, 503);
+  if (!apiKey) {
+    console.error('RESEND_API_KEY is not set for this deployment, so no message can be sent.');
+    return json({ error: sendError }, 503);
+  }
 
   const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
   const submissionId = request.headers.get('idempotency-key');
@@ -90,7 +93,9 @@ async function contact(request) {
       })
     });
     if (!response.ok) {
-      console.error('Resend rejected a contact message with status', response.status);
+      // Resend's own reason, such as an inactive key or an address the test sender can't reach.
+      const reason = await response.json().catch(() => null);
+      console.error('Resend rejected a contact message:', response.status, reason?.name ?? '', reason?.message ?? '');
       return json({ error: sendError }, 502);
     }
     const result = await response.json();
