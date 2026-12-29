@@ -3,6 +3,7 @@ import { capture } from './art/captures.mjs';
 import { diagrams } from './art/diagrams.mjs';
 import { errorResponse, handshake } from './art/handshake.mjs';
 import { heroArt } from './art/hero.mjs';
+import { linkUp } from './art/link.mjs';
 import { projectArt } from './art/projects.mjs';
 import { registerStory } from './art/register.mjs';
 import { timeline } from './art/timeline.mjs';
@@ -138,7 +139,7 @@ export function home() {
       <h2 id="closing-title">Have a block to build, verify or bring up?</h2>
       <p>Write to me about RTL design, verification, FPGA or embedded work.</p>
       <div class="hero-actions">
-        ${link('Get in touch', '/contact', { className: 'button primary', symbol: 'arrow' })}
+        ${link('Let’s talk hardware', '/contact', { className: 'button primary', symbol: 'arrow' })}
         ${link(person.email, 'mailto:' + person.email, { className: 'button outline', symbol: 'mail', before: true })}
       </div>
     </div>
@@ -341,14 +342,11 @@ export function contact() {
     title: 'Contact | Abdelrahman Adwe Ali',
     description: 'Send Abdelrahman Adwe Ali a message about RTL design, verification, FPGA or embedded work.',
     body: `<main id="main">
-<div class="container page-head"><div>${include('contact')}<h1>Get in touch</h1></div><p>Write to me about RTL design, verification, FPGA or embedded work. The link below is up, so go ahead.</p></div>
+<div class="container page-head contact-head">
+  <div>${include('contact')}<h1>Let’s talk hardware</h1><p>Write to me about RTL design, verification, FPGA or embedded work. The link is up, so go ahead.</p></div>
+  ${linkUp()}
+</div>
 <div class="container">
-  <div class="link-up" data-link aria-hidden="true">
-    <div class="node is-fw"><span class="tile">${icon('terminal', 28)}</span><b>You</b></div>
-    <div class="lanes"><i></i><i></i><i></i><i></i><i></i><i></i><span class="flits"></span><span class="ack"></span></div>
-    <div class="node is-rtl"><span class="tile">${image('portrait.webp', 'alt=""')}</span><b>Abdelrahman</b></div>
-    <ol>${['RESET', 'SBINIT', 'MBINIT', 'MBTRAIN', 'LINKINIT', 'ACTIVE'].map((state, index) => `<li style="--i:${index}">${state}</li>`).join('')}</ol>
-  </div>
   <div class="contact-grid">
     <section class="panel contact-form" aria-labelledby="form-title">
       <h2 id="form-title">Send a message</h2>

@@ -154,46 +154,104 @@
 .training div { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: auto; padding-top: 1.1rem; font-size: .96rem; }
 .training .text-link { color: var(--tone); }
 
-/* Contact: a link that trains, then carries the message */
+/* Contact: a link that trains, then carries a conversation */
 .link-up {
+  --pitch: 1.15rem;
+  --up: 2.3s;
+  --turns: 21s;
+  --run: var(--play, running);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  margin-bottom: 1.25rem;
+  grid-template: 'you lanes lanes him' auto 'you-says lanes lanes him-says' auto 'states states states states' auto / auto minmax(0, 1fr) minmax(0, 1fr) auto;
   border: 1px solid var(--line);
   background: var(--bg-raised);
 }
 
-.node { display: grid; justify-items: center; gap: .7rem; min-width: 10rem; padding: 1.5rem 1.4rem; background: var(--surface); }
-.node.is-fw { border-right: 1px solid var(--line-strong); }
-.node.is-rtl { border-left: 1px solid var(--line-strong); }
-.node b { color: var(--ink); font: 600 1.05rem/1 var(--display); }
-.node .tile { width: 4.4rem; height: 4.4rem; overflow: hidden; }
-.node .tile { place-items: start; }
-.node.is-fw .tile { place-items: center; }
+.node { display: grid; justify-items: center; align-content: center; gap: .45rem; min-width: 8.7rem; padding: .85rem .8rem .3rem; background: var(--surface); }
+.node.is-fw, .is-you { border-right: 1px solid var(--line-strong); }
+.node.is-rtl, .is-him { border-left: 1px solid var(--line-strong); }
+.node.is-fw { grid-area: you; }
+.node.is-rtl { grid-area: him; }
+.node b { color: var(--ink); font: 600 1rem/1 var(--display); }
+.node .tile { position: relative; width: 3.1rem; height: 3.1rem; overflow: hidden; }
+.node.is-rtl .tile { place-items: start; }
 .node img { width: 270%; max-width: none; margin-left: -83%; }
 
-.lanes { position: relative; display: grid; gap: 1.05rem; container-type: inline-size; overflow: hidden; }
-.lanes i { position: relative; height: 2px; background: var(--line-strong); }
-.lanes i::after { content: ''; position: absolute; inset: 0; background: var(--fw); opacity: .55; animation: lane-lock .5s ease-out calc(1.1s + var(--n) * .07s) backwards; }
-.lanes i:nth-child(n + 4)::after { background: var(--rtl); }
-.lanes i:nth-child(1) { --n: 0; } .lanes i:nth-child(2) { --n: 1; } .lanes i:nth-child(3) { --n: 2; }
-.lanes i:nth-child(4) { --n: 3; } .lanes i:nth-child(5) { --n: 4; } .lanes i:nth-child(6) { --n: 5; }
+/* The tile lights up in the sender's colour as a line comes in. */
+.node .tile::after { content: ''; position: absolute; inset: 0; place-self: stretch; background: var(--rtl); opacity: 0; animation: link-heard 7s linear calc(var(--up) + 5s) infinite var(--run); }
+.node.is-rtl .tile::after { background: var(--fw); animation-delay: calc(var(--up) + 2s); }
+@keyframes link-heard { 5% { opacity: .5; } 16%, 100% { opacity: 0; } }
+
+.lanes { display: grid; grid-area: lanes; align-content: center; gap: .7rem; container-type: inline-size; overflow: hidden; }
+.link-bus { position: relative; display: grid; grid-template-rows: repeat(3, var(--pitch)); align-items: center; }
+.link-bus i { position: relative; height: 2px; background: var(--line-strong); }
+.link-bus i::after { content: ''; position: absolute; inset: 0; background: var(--tone); opacity: .55; animation: lane-lock .5s ease-out calc(1.1s + var(--n) * .07s) backwards var(--run); }
 @keyframes lane-lock { from { opacity: 0; } 30% { opacity: 1; } 50% { opacity: .1; } }
 
-.flits, .ack { position: absolute; left: 0; width: 4.6rem; opacity: 0; background: repeating-linear-gradient(90deg, currentColor 0 .9rem, transparent 0 1.2rem); }
-.flits { top: -3px; height: calc(50% - .4rem); color: var(--fw-soft); mask: repeating-linear-gradient(0deg, #000 0 8px, transparent 0 calc(1.05rem + 2px)); }
-.ack { right: 0; bottom: -3px; left: auto; height: 8px; color: var(--rtl-soft); }
-[data-link='sending'] .flits { animation: send 1.1s linear infinite; }
-[data-link='delivered'] .ack { animation: acknowledge 1.1s linear; }
-@keyframes send { 0% { opacity: 1; transform: translateX(-4.6rem); } 100% { opacity: 1; transform: translateX(100cqw); } }
-@keyframes acknowledge { 0% { opacity: 1; transform: translateX(4.6rem); } 100% { opacity: 1; transform: translateX(-100cqw); } }
+/* Bits keep every wire busy between flits. The pattern repeats every 7rem, so one step of that length loops. */
+.link-bus i::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 -7rem;
+  background: repeating-linear-gradient(90deg, var(--tone-soft) 0 .5rem, transparent 0 1.5rem, var(--tone-soft) 0 2.3rem, transparent 0 4.2rem, var(--tone-soft) 0 4.6rem, transparent 0 7rem);
+  animation: link-on .4s calc(var(--up) - .3s) backwards var(--run), link-stream 2.4s linear calc(var(--n) * -.9s) infinite var(--run);
+}
 
-.link-up ol { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); }
-.link-up li { position: relative; z-index: 0; padding: .7rem .4rem; color: var(--muted); font: 400 .84rem/1.3 var(--mono); text-align: center; animation: trained .3s ease-out calc(.25s + var(--i) * .26s) backwards; }
+.link-bus.is-rtl i::before { animation-direction: normal, reverse; }
+@keyframes link-on { from { opacity: 0; } }
+@keyframes link-stream { to { transform: translateX(7rem); } }
+
+/* One turn takes 7 seconds: the visitor types, the flit crosses, the answer comes back the same way. */
+.link-flit { position: absolute; z-index: 2; inset-block: 0; left: 0; align-self: stretch; display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, var(--pitch)); align-items: center; gap: 0 2px; transform: translateX(-100%); animation: link-send var(--turns) linear calc(var(--up) + var(--turn) * 7s + .7s) infinite var(--run); }
+.is-rtl .link-flit { right: 0; left: auto; transform: translateX(100%); animation-name: link-answer; animation-delay: calc(var(--up) + var(--turn) * 7s + 3.7s); }
+.link-flit::before, .link-flit::after { content: ''; grid-row: 1 / -1; width: .3rem; height: calc(100% - .2rem); border-radius: 1px; background: var(--tone); }
+.link-flit b { width: 1.5rem; border: 1px solid var(--tone-line); background: var(--tone-wash); color: var(--tone-soft); font: 400 .68rem/.85rem var(--mono); text-align: center; }
+@keyframes link-send { from { transform: translateX(-100%); } 8.1%, 100% { transform: translateX(100cqw); } }
+@keyframes link-answer { from { transform: translateX(100%); } 8.1%, 100% { transform: translateX(-100cqw); } }
+
+/* Displays: a cover the colour of the panel slides off each line, one character at a time. */
+.link-say { display: grid; align-content: center; justify-content: center; padding: .3rem .8rem .7rem; background: var(--surface); color: var(--tone-soft); font: 400 .78rem/1.5 var(--mono); }
+.is-you { grid-area: you-says; }
+.is-him { grid-area: him-says; }
+.link-say > div { display: grid; grid-template-columns: 2ch 12ch; color: var(--tone-soft); }
+.link-say > div::before { content: '<'; color: var(--tone); opacity: .7; }
+.is-you > .is-fw::before, .is-him > .is-rtl::before { content: '>'; }
+.link-say span { position: relative; grid-area: 1 / 2; overflow: hidden; opacity: 0; white-space: pre; animation: link-hold var(--turns) step-end calc(var(--up) + var(--turn) * 7s + var(--at)) infinite var(--run); }
+.link-say span::after { content: ''; position: absolute; inset: 0; background: var(--surface); transform: translateX(101%); animation: link-type var(--turns) steps(12) calc(var(--up) + var(--turn) * 7s + var(--at)) infinite var(--run); }
+.is-you > .is-fw { --at: 0s; }
+.is-him > .is-fw { --at: 2s; }
+.is-him > .is-rtl { --at: 3s; }
+.is-you > .is-rtl { --at: 5s; }
+.is-him > .is-rtl span { animation-name: link-hold-answer; }
+.is-you > .is-rtl span { animation-name: link-hold-heard; }
+@keyframes link-type { from { transform: none; } 3.4%, 100% { transform: translateX(101%); } }
+@keyframes link-hold { from { opacity: 1; } 33.3%, 100% { opacity: 0; } }
+@keyframes link-hold-answer { from { opacity: 1; } 28.5%, 100% { opacity: 0; } }
+@keyframes link-hold-heard { from { opacity: 1; } 9.5%, 100% { opacity: 0; } }
+
+/* A real message takes the wires over while the form sends it, and its acknowledgement comes back. */
+.burst { position: absolute; z-index: 2; inset-block: 0; left: 0; align-self: stretch; width: 7rem; opacity: 0; background: repeating-linear-gradient(90deg, var(--tone-soft) 0 .9rem, transparent 0 1.2rem); mask: repeating-linear-gradient(transparent 0 calc(var(--pitch) / 2 - 4px), #000 0 calc(var(--pitch) / 2 + 4px), transparent 0 var(--pitch)); }
+.is-rtl .burst { right: 0; left: auto; }
+[data-link='sending'] .is-fw .burst { animation: link-burst 1.1s linear infinite; }
+[data-link='delivered'] .is-rtl .burst { animation: link-acknowledge 1.1s linear; }
+@keyframes link-burst { from { opacity: 1; transform: translateX(-100%); } to { opacity: 1; transform: translateX(100cqw); } }
+@keyframes link-acknowledge { from { opacity: 1; transform: translateX(100%); } to { opacity: 1; transform: translateX(-100cqw); } }
+[data-link='sending'] :is(.link-flit, .link-say span) { visibility: hidden; }
+[data-link='delivered'] :is(.link-flit, .link-say span) { transition: visibility 0s 1.1s; }
+
+.link-up ol { display: grid; grid-area: states; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); }
+.link-up li { position: relative; z-index: 0; padding: .45rem .3rem; color: var(--muted); font: 400 .76rem/1.3 var(--mono); text-align: center; animation: trained .3s ease-out calc(.25s + var(--i) * .26s) backwards var(--run); }
 .link-up li + li { border-left: 1px solid var(--line); }
 .link-up li:last-child { background: var(--fw-wash); color: var(--fw); }
 @keyframes trained { from { opacity: .25; } }
+
+/* At rest, the first exchange is on both displays and its two flits are on the wires. */
+@media (prefers-reduced-motion: reduce) {
+  .link-say span:first-child { opacity: 1; }
+  .link-bus i::before { display: none; }
+  .link-bus i + .link-flit { transform: translateX(calc(50cqw - 50%)); }
+  .link-bus.is-rtl i + .link-flit { transform: translateX(calc(50% - 50cqw)); }
+}
 
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; padding-bottom: var(--space); }
 .contact-form { padding: clamp(1.4rem, 2.6vw, 2.8rem); }
@@ -232,6 +290,65 @@
   .contact-details a:hover { border-color: var(--rtl); }
 }
 
+.contact-head p { margin-top: .8rem; }
+
+/* On a computer the whole page fits one screen: the heading and the link share a row, and the message box
+   takes whatever height is left. The rems in its calc() add up everything above and below it. */
+@media (min-width: 1001px) {
+  .contact-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 0 3vw; padding-block: 1.4rem 1.25rem; }
+  .contact-head h1 { font-size: clamp(2.3rem, 4.3vw, 5.2rem); }
+  .contact-head .include { margin-bottom: .5rem; }
+
+  .contact-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); padding-bottom: 1.5rem; }
+  .contact-form { padding: 1.5rem 1.7rem; }
+  .contact-form h2 { margin-bottom: .9rem; font-size: 1.5rem; }
+  .contact-form form { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
+  .contact-form label:nth-of-type(3) { grid-column: auto; }
+  .contact-form label span { margin-bottom: .35rem; }
+  .contact-form input { min-height: 2.8rem; padding-block: .4rem; }
+  .contact-form textarea { height: clamp(5.5rem, 100dvh - 37rem, 16rem); }
+  .contact-form .button { min-height: 2.9rem; }
+  .contact-form .form-status { grid-column: 2 / -1; align-self: center; margin-left: 1.5rem; }
+
+  .contact-grid > section:last-child { container-type: inline-size; }
+  .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-details li:first-child { grid-column: 1 / -1; }
+  .contact-details li > * { gap: .75rem; padding: .4rem .8rem; }
+  .contact-details .tile { width: 2.6rem; height: 2.6rem; }
+  .contact-details b { font-size: .95rem; }
+
+  @container (max-width: 35rem) {
+    .contact-details li:not(:first-child) a > .icon { display: none; }
+  }
+
+  /* Too narrow for two columns: one short line each */
+  @container (max-width: 28rem) {
+    .contact-details { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+    .contact-details li > * { padding-block: .15rem; }
+    .contact-details li > * > span:nth-child(2) { display: flex; align-items: baseline; }
+    .contact-details small { flex: none; width: 4.6rem; font-size: .82rem; }
+    .contact-details a > .icon { display: none; }
+    .contact-details .tile { width: 2rem; height: 2rem; }
+    .contact-details .tile .icon { width: 1.1rem; height: 1.1rem; }
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 740px) {
+  .contact-head { padding-block: .9rem; }
+  .contact-grid { padding-bottom: 1rem; }
+  .contact-form { padding-block: 1.1rem; }
+  .contact-form h2 { margin-bottom: .6rem; font-size: 1.35rem; }
+  .contact-form form { gap: .75rem; }
+  .contact-form label span { margin-bottom: .25rem; }
+  .contact-form input { min-height: 2.6rem; }
+  .contact-form textarea { height: clamp(4.5rem, 100dvh - 33.5rem, 16rem); }
+  .contact-form .button { min-height: 2.7rem; }
+}
+
+@media (max-width: 1000px) {
+  .contact-head, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Not found */
 .missing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 2.5rem clamp(2rem, 5vw, 6rem); padding-block: var(--space); }
 .missing h1 { margin: .5rem 0 1rem; font-size: clamp(2.3rem, 4vw, 4.2rem); }
@@ -248,7 +365,7 @@
 }
 
 @media (max-width: 900px) {
-  .profile, .education, .contact-grid, .missing { grid-template-columns: minmax(0, 1fr); }
+  .profile, .education, .missing { grid-template-columns: minmax(0, 1fr); }
 
   /* The timeline becomes a plain list. */
   .timeline-axis, .timeline > .wave-row, .timeline svg, .timeline-cursor { display: none; }
@@ -277,10 +394,14 @@
   .education .year { display: none; }
   .contact-form form { grid-template-columns: minmax(0, 1fr); }
   .contact-form label { grid-column: 1 / -1; }
-  .node { min-width: 0; padding: 1.1rem .8rem; }
-  .node .tile { width: 3.4rem; height: 3.4rem; }
-  .node b { font-size: .88rem; }
   .contact-details li > * { gap: .9rem; padding-inline: .9rem; }
   .contact-details a > .icon { display: none; }
+  /* On a phone the displays get a row of their own, so the wires keep some length. */
+  .link-up { grid-template-areas: 'you lanes lanes him' 'you-says you-says him-says him-says' 'states states states states'; }
+  .node { min-width: 5.6rem; padding: .9rem .25rem; }
+  .node b { font-size: .8rem; }
+  .lanes { padding-block: .7rem; }
+  .link-say { padding-block: .5rem; border-top: 1px solid var(--line-strong); }
+  .link-say.is-you { border-right: 0; }
   .link-up li { padding-inline: .1rem; font-size: .58rem; }
 }
