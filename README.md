@@ -42,11 +42,11 @@ Redeploy after updating the Vercel variables, then submit a test message and che
 
 ## Deployment
 
-The production site is [abdelrahman-adwe-portfolio.vercel.app](https://abdelrahman-adwe-portfolio.vercel.app). It is connected to the [GitHub repository](https://github.com/abdelrahmanadwe/abdelrahman-adwe-portfolio) through Vercel's Git integration.
+The production site is [abdelrahmanadwe.vercel.app](https://abdelrahmanadwe.vercel.app). It is connected to the [GitHub repository](https://github.com/abdelrahmanadwe/abdelrahman-adwe-portfolio) through Vercel's Git integration.
 
 A push to `main` builds the site and updates the production URL. Pushes to other branches create preview deployments. The project uses `vercel.json` for its build command and output directory.
 
-The canonical links, sitemap and share image use the address in `src/content.mjs`. To use another one, add the domain to the Vercel project, check that it opens the site, set `SITE_URL` to it (for example `https://abdelrahmanadwe.vercel.app`) and redeploy.
+The canonical links, sitemap and share image use `SITE_URL`, which is set to `https://abdelrahmanadwe.vercel.app` in Vercel Production. To change it, add the new domain to the Vercel project, check that it opens the site, update `SITE_URL` and redeploy.
 
 To deploy from this linked directory using the local Vercel CLI:
 
