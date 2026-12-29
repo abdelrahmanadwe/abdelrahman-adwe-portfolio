@@ -1,0 +1,25 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="28 93 1184 479" fill="none">
+  <rect class="box neutral" x="42" y="107" width="1156" height="451" rx="8"/><text class="scope" x="60" y="135">MIPS_SoC</text>
+  <path class="line-rtl" d="M273 288L331 288L331 186L416 186"/><path class="fill-rtl" d="M416 186L405 191L405 181ZM273 288L284 283L284 293Z"/>
+  <path class="line-rtl" d="M273 326.4L416 326.4"/><path class="fill-rtl" d="M416 326.4L405 331.4L405 321.4ZM273 326.4L284 321.4L284 331.4Z"/>
+  <path class="line-rtl" d="M616 282.2L679 282.2L679 184L725 184"/><path class="fill-rtl" d="M725 184L714 189L714 179ZM616 282.2L627 277.2L627 287.2Z"/>
+  <path class="line-rtl" d="M616 302.4L725 302.4"/><path class="fill-rtl" d="M725 302.4L714 307.4L714 297.4ZM616 302.4L627 297.4L627 307.4Z"/>
+  <path class="line-rtl" d="M616 321.6L678 321.6L678 362L725 362"/><path class="fill-rtl" d="M725 362L714 367L714 357ZM616 321.6L627 316.6L627 326.6Z"/>
+  <path class="line-rtl" d="M616 341.8L656 341.8L656 466L725 466"/><path class="fill-rtl" d="M725 466L714 471L714 461ZM616 341.8L627 336.8L627 346.8Z"/>
+  <path class="line-fw" d="M921 357.1L965 357.1L965 333L1008 333"/><path class="fill-fw" d="M1008 333L997 338L997 328ZM921 357.1L932 352.1L932 362.1Z"/>
+  <path class="line-fw" d="M921 387.9L965 387.9L965 435L1008 435"/><path class="fill-fw" d="M1008 435L997 440L997 430ZM921 387.9L932 382.9L932 392.9Z"/>
+  <path class="line-dim" d="M388 481.5L173 481.5L173 360" stroke-dasharray="6 5"/><path class="fill-dim" d="M173 360L178 371L168 371Z"/>
+  <rect class="box rtl" x="76" y="264" width="197" height="96" rx="6"/><text class="name" x="174.5" y="298" text-anchor="middle">MIPS32 core</text><text x="174.5" y="319" text-anchor="middle">Five pipeline stages</text><text x="174.5" y="338" text-anchor="middle">CP0 interrupts</text>
+  <rect class="box rtl" x="416" y="152" width="200" height="68" rx="6"/><text class="name" x="516" y="181.5" text-anchor="middle">Instruction flash</text><text x="516" y="202.5" text-anchor="middle">Fetch-only memory</text>
+  <rect class="box rtl" x="416" y="264" width="200" height="96" rx="6"/><text class="name" x="516" y="298" text-anchor="middle">AHB-Lite fabric</text><text x="516" y="319" text-anchor="middle">Address decoder</text><text x="516" y="338" text-anchor="middle">Slave response mux</text>
+  <rect class="box rtl" x="725" y="151" width="196" height="67" rx="6"/><text class="name" x="823" y="180" text-anchor="middle">Data BRAM</text><text x="823" y="201" text-anchor="middle">32 KB · four byte banks</text>
+  <rect class="box rtl" x="725" y="254" width="196" height="67" rx="6"/><text class="name" x="823" y="283" text-anchor="middle">CMSDK GPIO</text><text x="823" y="304" text-anchor="middle">Bidirectional pads</text>
+  <rect class="box fw" x="725" y="339" width="196" height="67" rx="6"/><text class="name" x="823" y="368" text-anchor="middle">AHB-to-APB bridge</text><text x="823" y="389" text-anchor="middle">Timer and UART decode</text>
+  <rect class="box rtl" x="725" y="433" width="196" height="67" rx="6"/><text class="name" x="823" y="462" text-anchor="middle">Default slave</text><text x="823" y="483" text-anchor="middle">Unmapped addresses</text>
+  <rect class="box fw" x="1008" y="300" width="155" height="67" rx="6"/><text class="name" x="1085.5" y="329" text-anchor="middle">APB timer</text><text x="1085.5" y="350" text-anchor="middle">CMSDK timer</text>
+  <rect class="box fw" x="1008" y="401" width="155" height="67" rx="6"/><text class="name" x="1085.5" y="430" text-anchor="middle">APB UART</text><text x="1085.5" y="451" text-anchor="middle">Serial TX / RX</text>
+  <rect class="box ink" x="388" y="448" width="240" height="67" rx="6"/><text class="name" x="508" y="477" text-anchor="middle">Interrupt OR</text><text x="508" y="498" text-anchor="middle">GPIO · timer · UART · external</text>
+  <text class="small" x="365" y="228.5" text-anchor="middle">I-Bus</text>
+  <text class="small" x="344.5" y="318.4" text-anchor="middle">System port</text>
+  <text class="small" x="219.8" y="473.5" text-anchor="middle">IRQ to CP0</text>
+</svg>

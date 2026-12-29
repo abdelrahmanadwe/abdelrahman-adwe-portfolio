@@ -1,0 +1,85 @@
+/* Project drawings. A cover hides what the clock has not reached yet and is transparent at rest. */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--art-bg, var(--bg-raised));
+}
+
+.art text { fill: var(--muted); font: 400 14px var(--mono); }
+.art .on-ink { fill: var(--ink); }
+.art .on-rtl { fill: var(--rtl); }
+.art .on-fw { fill: var(--fw); }
+.art .on-dim { fill: var(--muted); }
+.art .chip-name { font: 700 27px var(--display); }
+.art .pin-name { font-size: 11px; }
+.art .key { font-size: 17px; }
+
+.loop {
+  animation: var(--k) var(--t) linear var(--at, 0s) infinite backwards;
+  animation-play-state: var(--play, running);
+}
+
+.loop.stepped { animation-timing-function: step-end; }
+.loop.stepped-8 { animation-timing-function: steps(8); }
+.cover, .rest-off { opacity: 0; }
+.cover-fill { fill: var(--art-bg, var(--bg-raised)); }
+
+.box { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.5; }
+.box.neutral { fill: var(--surface); }
+.box.die { fill: #10202c; }
+.box.rtl { fill: var(--rtl-wash); stroke: var(--rtl-line); }
+.box.fw { fill: var(--fw-wash); stroke: var(--fw-line); }
+.box.stall { fill: none; stroke-dasharray: 4 4; }
+
+.line-dim { stroke: var(--line-strong); stroke-width: 1.5; }
+.line-rtl { stroke: var(--rtl); stroke-width: 1.5; }
+.line-fw { stroke: var(--fw); stroke-width: 1.5; }
+.line-ink { stroke: var(--ink); stroke-width: 1.5; }
+.faint { stroke-opacity: .42; }
+.thick { stroke-width: 2.5; }
+.fill-ink { fill: var(--ink); }
+.fill-rtl { fill: var(--rtl); }
+.fill-fw { fill: var(--fw); }
+
+.samples { stroke: var(--rtl); stroke-width: 6; stroke-linecap: round; }
+.samples.fw { stroke: var(--fw); }
+.samples.muted { stroke: var(--muted); stroke-width: 4.5; }
+.samples.big { stroke-width: 9; }
+.samples.ink { stroke: var(--ink); }
+
+/* UCIe */
+.flit { stroke: var(--tone-soft); stroke-width: 4; }
+.message { fill: var(--tone-soft); }
+.bumps { stroke: var(--ink); stroke-width: 4; }
+.state { fill: color-mix(in srgb, var(--tone) 34%, transparent); stroke: var(--tone); stroke-width: 1.5; }
+
+/* Pipeline stages run from copper to verdigris. */
+.art [class*='stage-'] { fill: color-mix(in srgb, var(--stage) 15%, var(--surface)); stroke: var(--stage); stroke-width: 1.5; }
+.art text[class*='stage-'] { fill: var(--stage); stroke: none; }
+.stage-0 { --stage: #ff9f6b; }
+.stage-1 { --stage: #dcaf83; }
+.stage-2 { --stage: #b9bf9b; }
+.stage-3 { --stage: #97d0b4; }
+.stage-4 { --stage: #74e0cc; }
+
+/* Firmware */
+.lcd { fill: #0f3a35; stroke: var(--fw-line); stroke-width: 1.5; }
+.lcd-cells { fill: rgb(181 242 230 / .07); }
+.art .lcd-text { fill: var(--fw-soft); font-size: 28px; }
+.pins { stroke: var(--muted); stroke-width: 7; }
+
+/* OFDM */
+.art .carrier { fill: none; stroke-width: 2; }
+.targets { stroke: var(--muted); stroke-width: 1.2; }
+
+/* Memories */
+.cells { stroke: var(--line-strong); }
+.select { fill: rgb(116 224 204 / .16); }
+.slot { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+.slot-word { fill: rgb(255 159 107 / .2); stroke: var(--rtl); stroke-width: 1.5; }
+.dial { transform-origin: 196px 200px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flit, .message { display: none; }
+}

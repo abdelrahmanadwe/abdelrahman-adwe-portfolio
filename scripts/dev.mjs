@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
@@ -18,8 +19,17 @@ const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.pdf': 'application/pdf',
-  '.webp': 'image/webp', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8'
+  '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2',
+  '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8'
 };
+
+// Send the same headers as production, so caching can be checked locally.
+const headerRules = vercelConfig.headers.map(({ source, headers }) => [
+  new RegExp(`^${source}$`), Object.fromEntries(headers.map(({ key, value }) => [key, value]))
+]);
+const headersFor = (pathname) => Object.assign({ 'Cache-Control': 'public, max-age=0, must-revalidate' },
+  ...headerRules.filter(([pattern]) => pattern.test(pathname)).map(([, headers]) => headers));
 
 createServer(async (request, response) => {
   try {
@@ -48,7 +58,14 @@ createServer(async (request, response) => {
     if (!extname(file)) file += '.html';
     if (!file.startsWith(resolve(root) + sep)) throw new Error('Outside site root');
     const body = await readFile(file);
-    response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
+    const etag = `"${createHash('sha256').update(body).digest('hex').slice(0, 16)}"`;
+    const headers = { ...headersFor(pathname), 'Content-Type': types[extname(file)] || 'application/octet-stream', ETag: etag };
+    if (request.headers['if-none-match'] === etag) {
+      response.writeHead(304, headers);
+      response.end();
+      return;
+    }
+    response.writeHead(200, headers);
     response.end(body);
   } catch {
     response.writeHead(404, { 'Content-Type': types['.html'] });
